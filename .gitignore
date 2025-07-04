@@ -1,0 +1,47 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# MLflow artifacts and experiments (optional - you might want to track some)
+mlruns/
+mlflow_artifacts/
+
+# Large datasets (add specific files if needed)
+*.csv
+!adult_dataset_encoded.csv  # Keep the preprocessed dataset
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Model files (if large)
+*.pth
+*.pkl
+*.joblib
+
+# Logs
+*.log
