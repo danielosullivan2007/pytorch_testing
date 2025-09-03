@@ -97,7 +97,7 @@ def calculate_f1_score(model: nn.Module, dataloader: DataLoader, device: str = '
         for X_batch, y_batch in dataloader:
             X_batch, y_batch = X_batch.to(device), y_batch.to(device)
             outputs = model(X_batch)
-            
+
             if task_type == 'binary':
                 # Binary classification: use sigmoid + threshold
                 predictions = t.sigmoid(outputs).squeeze() > 0.5
@@ -202,13 +202,13 @@ def train_model_with_mlflow(
             epoch_train_loss = 0.0
             train_correct = 0
             train_total = 0
-            
+
             for X_train, y_train in train_loader:
                 X_train, y_train = X_train.to(device), y_train.to(device)
 
                 optimizer.zero_grad()
                 outputs = model(X_train)
-                
+
                 if task_type == 'binary':
                     loss = criterion(outputs.squeeze(), y_train)
                     # Calculate training accuracy for binary classification
@@ -219,10 +219,10 @@ def train_model_with_mlflow(
                     # Calculate training accuracy for multi-class classification
                     _, predictions = t.max(outputs.data, 1)
                     train_correct += (predictions == y_train).sum().item()
-                    
+
                 loss.backward()
                 optimizer.step()
-                
+
                 epoch_train_loss += loss.item()
                 train_total += y_train.size(0)
 
@@ -236,12 +236,12 @@ def train_model_with_mlflow(
             epoch_val_loss = 0.0
             val_correct = 0
             val_total = 0
-            
+
             with t.no_grad():
                 for X_val, y_val in val_loader:
                     X_val, y_val = X_val.to(device), y_val.to(device)
                     outputs = model(X_val)
-                    
+
                     if task_type == 'binary':
                         val_loss = criterion(outputs.squeeze(), y_val)
                         # Calculate validation accuracy for binary classification
@@ -252,7 +252,7 @@ def train_model_with_mlflow(
                         # Calculate validation accuracy for multi-class classification
                         _, predictions = t.max(outputs.data, 1)
                         val_correct += (predictions == y_val).sum().item()
-                    
+
                     epoch_val_loss += val_loss.item()
                     val_total += y_val.size(0)
 
@@ -413,7 +413,7 @@ def get_mlflow_ui_url():
 def main(dataset: str = "adult"):
     """
     Main training pipeline that supports both datasets.
-    
+
     Args:
         dataset: 'adult' for Adult Census dataset or 'bank' for Bank Marketing dataset
     """
@@ -421,28 +421,28 @@ def main(dataset: str = "adult"):
     if dataset.lower() == "bank":
         print("BANK MARKETING CLASSIFICATION - MLFLOW TRAINING")
         print("="*60)
-        
+
         # Prepare bank marketing data
         train_loader, val_loader, num_features, data_info = prepare_bank_data(
             batch_size=32,
             train_split=0.8,
             random_seed=42
         )
-        
+
         task_type = "binary"
         num_classes = 2  # Binary classification
         experiment_name = "bank_marketing_pytorch_classifier"
-        
+
     else:  # Default to adult dataset
         print("ADULT CENSUS NATIVE COUNTRY CLASSIFICATION - MLFLOW TRAINING")
         print("="*60)
-        
+
         # Prepare adult census data
         train_loader, val_loader, num_features, data_info = prepare_adult_data(
             batch_size=32,
             train_split=0.8
         )
-        
+
         task_type = "multi_class"
         num_classes = data_info['num_classes']
         experiment_name = "adult_census_native_country_classifier"
@@ -596,7 +596,7 @@ def overfit_single_batch(
             # Forward pass
             optimizer.zero_grad()
             outputs = model(single_batch_X)
-            
+
             if task_type == 'binary':
                 loss = criterion(outputs.squeeze(), single_batch_y)
             else:
@@ -686,7 +686,7 @@ def overfit_single_batch(
 def test_setup(dataset: str = "adult"):
     """
     Quick test to verify everything is set up correctly by overfitting to a single batch.
-    
+
     Args:
         dataset: 'adult' for Adult Census dataset or 'bank' for Bank Marketing dataset
     """

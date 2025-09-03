@@ -40,7 +40,7 @@ python train_model.py bank --epochs 100
 # Test Adult dataset pipeline
 python train_model.py --test adult
 
-# Test Bank dataset pipeline  
+# Test Bank dataset pipeline
 python train_model.py --test bank
 ```
 
@@ -103,7 +103,7 @@ The project features a modular preprocessing system that adapts to different dat
 
 ### Flexible Training Pipeline (`train_model.py`)
 - **Dynamic Model Architecture**: Adapts to dataset feature dimensions
-- **Task-Specific Configuration**: 
+- **Task-Specific Configuration**:
   - Multi-class: CrossEntropyLoss, argmax predictions, macro F1
   - Binary: BCEWithLogitsLoss, sigmoid predictions, binary F1
 - **Unified CLI**: Single interface for both datasets

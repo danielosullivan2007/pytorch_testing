@@ -82,7 +82,7 @@ Multi-class classification model
 ### Modified Files
 - `train_model.py` - Updated for multi-class classification
   - Model architecture changes
-  - Loss function changes  
+  - Loss function changes
   - Metrics calculation updates
   - MLflow parameter updates
 
